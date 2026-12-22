@@ -1,0 +1,1537 @@
+{
+  "schema": "sabse-builds/1",
+  "purpose": "Build-identity + offline verification table for the Saboteur.exe variants on this machine; the first supported-build contract fixture for SABSE (address table schema sabse-address-table/1).",
+  "generated_by": "sabse-research/in-process-audit/address-table/make_builds.py",
+  "fixture": {
+    "addresses_json": "addresses.json",
+    "addresses_sha256": "30a45d318233a20245b46d3dad104d9b86ec8c3d2965465d122fe8d613d45f20",
+    "addresses_schema": "sabse-address-table/1",
+    "source_manifest": {
+      "files": [
+        {
+          "path": "src/bodydrag/input.rs",
+          "sha256": "5806eb851c65ecfb75a01d5f36493942af78e681e2d17ea879e5a28dcb29b7b7",
+          "lines": 137
+        },
+        {
+          "path": "src/bodydrag/lifecycle.rs",
+          "sha256": "8e18b063a5d578bbe57d8dadbd20238cf438830e1f5a12d502f2263bbe957454",
+          "lines": 768
+        },
+        {
+          "path": "src/bodydrag/perf.rs",
+          "sha256": "5301a8039921d1be5b19e6a52113788a1bffd2a430979abdb8317e97fe771130",
+          "lines": 143
+        },
+        {
+          "path": "src/bodydrag/prompt.rs",
+          "sha256": "53ff9935f12721d637e54c6584c7ecda210d3b761c2bb100375d80c7994e294c",
+          "lines": 147
+        },
+        {
+          "path": "src/bodydrag/voice.rs",
+          "sha256": "f8c534185184e7ca5788ae83a6dfda18b7cf32c81edf43a2e03f44ae28a1925e",
+          "lines": 523
+        },
+        {
+          "path": "src/bodydrag.rs",
+          "sha256": "7d8e1e02ffb6acf999d33fd6504da49d7120874746fb1d26dbb7171a9a3f28b2",
+          "lines": 2216
+        },
+        {
+          "path": "src/debugmsg.rs",
+          "sha256": "91c2f1628fb7e971581245728df73047d7ba2ea43e3de75a4be9e837c5055f02",
+          "lines": 167
+        },
+        {
+          "path": "src/holdup.rs",
+          "sha256": "62eb0a9b0940d426cacceab5a1423ad35caf4dd8e706747798f7e635ea9c1928",
+          "lines": 171
+        },
+        {
+          "path": "src/lib.rs",
+          "sha256": "3437adc4c2e9ed16b44228782498ab061c07671cffa8ccc833d77326b1772302",
+          "lines": 858
+        }
+      ],
+      "signature_array_entries": 20
+    },
+    "address_count": 36,
+    "verifier": "verify_build.py",
+    "reference_build": "keepdisguise-orig"
+  },
+  "key_findings": [
+    "All 5 builds on this machine pass every byte check in the address table (110 pass / 0 fail over 5 builds).",
+    "None of the community patches (Keep Disguise, Free Orbit, AI/aim patch rounds) touches any of the 36 claimed engine addresses: claimed_sites_affected == 0 for every patched build.",
+    "The GOG-family reference is available offline: keepdisguise-orig sha256 628cdbb6... matches the retail GOG hash prefix recorded in tools/sab_asi/src/lib.rs:680. Hash CONFIRMED, but it is unpatched-by-user only - NOT pristine retail (community wiki: GOG 2.0.0.3 = retail + Skidrow crack + multicore patch; pristine-retail provenance OPEN, audit C9/T6).",
+    "PE identity (timestamp 2009-12-11T22:23:58Z, SizeOfImage 0x123ca40, 5 sections, version resource 1.0.0.1) is IDENTICAL across all 5 builds - PE metadata and VS_VERSIONINFO cannot distinguish a patched exe from retail; only a whole-file hash or code signatures can."
+  ],
+  "builds": [
+    {
+      "id": "installed",
+      "path": "C:\\Saboteur\\The Saboteur\\Saboteur.exe",
+      "file_name": "Saboteur.exe",
+      "role": "installed exe (current)",
+      "status": "known-community-patched",
+      "status_label": "known-community-patched",
+      "status_evidence": "601 bytes differ from the GOG-family reference in 24 runs; patched by the community mods the camera-mod project records (Keep Disguise / Free Orbit / AI patch rounds). No claimed address is touched. Lineage: HANDOFF.md:12 documents 6b706728... as an earlier installed state; lib.rs:681 names the user's patched exe 15f5ef3f... (= before-round10). The installed hash 7c722494... is a later patched state.",
+      "identity": {
+        "sha256": "7c722494cbae056c4b3cf39d3b71deeaaaf3c91cafcc92c80582347c2ffa7e50",
+        "size": 14834176,
+        "pe_timestamp": 1260570238,
+        "pe_timestamp_utc": "2009-12-11T22:23:58Z",
+        "size_of_image": 19122752,
+        "image_base": "0x00400000",
+        "machine": "0x014c (i386)",
+        "aslr_capable_flag": false,
+        "number_of_sections": 5,
+        "sections": [
+          {
+            "name": ".text",
+            "virtual_address": "0x00001000",
+            "virtual_size": 11993088,
+            "raw_size": 11992591
+          },
+          {
+            "name": ".rdata",
+            "virtual_address": "0x00b71000",
+            "virtual_size": 1703936,
+            "raw_size": 1701740
+          },
+          {
+            "name": ".data",
+            "virtual_address": "0x00d11000",
+            "virtual_size": 5132288,
+            "raw_size": 847451
+          },
+          {
+            "name": ".rsrc",
+            "virtual_address": "0x011f6000",
+            "virtual_size": 24576,
+            "raw_size": 24576
+          },
+          {
+            "name": ".secu",
+            "virtual_address": "0x011fc000",
+            "virtual_size": 264768,
+            "raw_size": 266240
+          }
+        ],
+        "version_resource": {
+          "status": "parsed",
+          "file_version": "1.0.0.1",
+          "product_version": "1.0.0.1",
+          "strings": {
+            "CompanyName": "Electronic Arts",
+            "FileDescription": "Saboteur.exe",
+            "FileVersion": "1, 0, 0, 1",
+            "InternalName": "Wildstar",
+            "LegalCopyright": "Electronic Arts LLC.",
+            "OriginalFilename": "Saboteur.exe",
+            "ProductName": "The Saboteur\u2122",
+            "ProductVersion": "1.0"
+          }
+        }
+      },
+      "verification": {
+        "result": "PASS",
+        "addresses": 36,
+        "byte_checks_total": 22,
+        "byte_checks_passed": 22,
+        "byte_checks_failed": 0,
+        "structural_only": 16,
+        "warnings": 0,
+        "errors": 0,
+        "passed_checks": [
+          {
+            "va_hex": "0x004011d0",
+            "names": [
+              "LUA_GETTOP",
+              "lua_gettop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004011e0",
+            "names": [
+              "LUA_SETTOP",
+              "lua_settop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00401510",
+            "names": [
+              "LUA_TONUMBER",
+              "lua_tonumber"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00408310",
+            "names": [
+              "LUA_PCALL",
+              "lua_pcall"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004997f0",
+            "names": [
+              "ITEM_IN_HAND",
+              "item in hand"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004ffa50",
+            "names": [
+              "GO_RAGDOLL",
+              "go-ragdoll"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00575b20",
+            "names": [
+              "STATE_SET_ACQUIRED",
+              "ragdoll state acquire flag"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0058ea90",
+            "names": [
+              "SET_BODY",
+              "ragdoll body setter"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x006ac630",
+            "names": [
+              "LUA_TOLSTRING",
+              "lua_tolstring"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x006f8a90",
+            "names": [
+              "REGISTER_BINDINGS",
+              "Lua binding publish"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0076fa00",
+            "names": [
+              "HAS_PROMPT",
+              "HUD prompt exists"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770870",
+            "names": [
+              "ADD_PROMPT",
+              "HUD prompt add"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x007709f0",
+            "names": [
+              "UPDATE_PROMPT",
+              "HUD prompt update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770ee0",
+            "names": [
+              "CLEAR_PROMPT",
+              "HUD prompt clear"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x009bbb20",
+            "names": [
+              "GET_HUD_OBJECT",
+              "HUD object"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00aa8840",
+            "names": [
+              "ACTIVATE",
+              "rigid body activate"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fd2d0",
+            "names": [
+              "LUAL_OPENLIB",
+              "luaL_openlib"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fe1a0",
+            "names": [
+              "LUAL_LOADSTRING",
+              "luaL_loadstring"
+            ],
+            "type": "code_signature"
+          }
+        ],
+        "failed_checks": []
+      },
+      "vs_reference": {
+        "reference_id": "keepdisguise-orig",
+        "same_16_byte_windows": 28,
+        "differing_16_byte_windows": 0,
+        "unreadable_bss_windows": 8,
+        "whole_file": {
+          "total_differing_bytes": 601,
+          "differing_runs": 24,
+          "claimed_sites_affected": 0,
+          "claimed_site_overlaps": [],
+          "largest_runs": [
+            {
+              "file_offset": "0x00e25440",
+              "length": 136,
+              "va": "0x0163ca40"
+            },
+            {
+              "file_offset": "0x001a0de0",
+              "length": 101,
+              "va": "0x005a1be0"
+            },
+            {
+              "file_offset": "0x00001010",
+              "length": 82,
+              "va": "0x00401e10"
+            },
+            {
+              "file_offset": "0x0027ff00",
+              "length": 66,
+              "va": "0x00680d00"
+            },
+            {
+              "file_offset": "0x000002e0",
+              "length": 43,
+              "va": "0x004010e0"
+            },
+            {
+              "file_offset": "0x00496670",
+              "length": 28,
+              "va": "0x00897470"
+            },
+            {
+              "file_offset": "0x00000810",
+              "length": 27,
+              "va": "0x00401610"
+            },
+            {
+              "file_offset": "0x00000b30",
+              "length": 24,
+              "va": "0x00401930"
+            },
+            {
+              "file_offset": "0x001a1100",
+              "length": 19,
+              "va": "0x005a1f00"
+            },
+            {
+              "file_offset": "0x004963f0",
+              "length": 9,
+              "va": "0x008971f0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "keepdisguise-orig",
+      "path": "C:\\Saboteur\\The Saboteur\\Saboteur.exe.keepdisguise-orig",
+      "file_name": "Saboteur.exe.keepdisguise-orig",
+      "role": "GOG-family reference (unpatched-by-user; not pristine retail; hash CONFIRMED)",
+      "status": "gog-family-reference",
+      "status_label": "GOG-family reference (unpatched-by-user; not pristine retail; hash CONFIRMED)",
+      "status_evidence": "sha256 628cdbb64a5317fef66d3c2fe87ab063b0c659dfc92f5882b85828f90568e4ef matches the retail GOG sha256 recorded by sab_asi's own source (tools/sab_asi/src/lib.rs:680-681: 'retail GOG Saboteur.exe (sha256 628cdbb6...)' and 'the user's patched exe 15f5ef3f'). Hash CONFIRMED, but NOT pristine retail: the community wiki describes GOG 2.0.0.3 as retail + Skidrow crack + a multicore binary patch (saboteur-team.github.io/wiki/game/versions/), so this is an unpatched-by-user GOG-family reference; pristine-retail provenance OPEN (audits C9/T6). File mtime 2025-05-25 (original install date). Used here as the comparison base for the patched builds.",
+      "identity": {
+        "sha256": "628cdbb64a5317fef66d3c2fe87ab063b0c659dfc92f5882b85828f90568e4ef",
+        "size": 14834176,
+        "pe_timestamp": 1260570238,
+        "pe_timestamp_utc": "2009-12-11T22:23:58Z",
+        "size_of_image": 19122752,
+        "image_base": "0x00400000",
+        "machine": "0x014c (i386)",
+        "aslr_capable_flag": false,
+        "number_of_sections": 5,
+        "sections": [
+          {
+            "name": ".text",
+            "virtual_address": "0x00001000",
+            "virtual_size": 11993088,
+            "raw_size": 11992591
+          },
+          {
+            "name": ".rdata",
+            "virtual_address": "0x00b71000",
+            "virtual_size": 1703936,
+            "raw_size": 1701740
+          },
+          {
+            "name": ".data",
+            "virtual_address": "0x00d11000",
+            "virtual_size": 5132288,
+            "raw_size": 847451
+          },
+          {
+            "name": ".rsrc",
+            "virtual_address": "0x011f6000",
+            "virtual_size": 24576,
+            "raw_size": 24576
+          },
+          {
+            "name": ".secu",
+            "virtual_address": "0x011fc000",
+            "virtual_size": 264768,
+            "raw_size": 266240
+          }
+        ],
+        "version_resource": {
+          "status": "parsed",
+          "file_version": "1.0.0.1",
+          "product_version": "1.0.0.1",
+          "strings": {
+            "CompanyName": "Electronic Arts",
+            "FileDescription": "Saboteur.exe",
+            "FileVersion": "1, 0, 0, 1",
+            "InternalName": "Wildstar",
+            "LegalCopyright": "Electronic Arts LLC.",
+            "OriginalFilename": "Saboteur.exe",
+            "ProductName": "The Saboteur\u2122",
+            "ProductVersion": "1.0"
+          }
+        }
+      },
+      "verification": {
+        "result": "PASS",
+        "addresses": 36,
+        "byte_checks_total": 22,
+        "byte_checks_passed": 22,
+        "byte_checks_failed": 0,
+        "structural_only": 16,
+        "warnings": 0,
+        "errors": 0,
+        "passed_checks": [
+          {
+            "va_hex": "0x004011d0",
+            "names": [
+              "LUA_GETTOP",
+              "lua_gettop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004011e0",
+            "names": [
+              "LUA_SETTOP",
+              "lua_settop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00401510",
+            "names": [
+              "LUA_TONUMBER",
+              "lua_tonumber"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00408310",
+            "names": [
+              "LUA_PCALL",
+              "lua_pcall"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004997f0",
+            "names": [
+              "ITEM_IN_HAND",
+              "item in hand"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004ffa50",
+            "names": [
+              "GO_RAGDOLL",
+              "go-ragdoll"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00575b20",
+            "names": [
+              "STATE_SET_ACQUIRED",
+              "ragdoll state acquire flag"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0058ea90",
+            "names": [
+              "SET_BODY",
+              "ragdoll body setter"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x006ac630",
+            "names": [
+              "LUA_TOLSTRING",
+              "lua_tolstring"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x006f8a90",
+            "names": [
+              "REGISTER_BINDINGS",
+              "Lua binding publish"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0076fa00",
+            "names": [
+              "HAS_PROMPT",
+              "HUD prompt exists"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770870",
+            "names": [
+              "ADD_PROMPT",
+              "HUD prompt add"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x007709f0",
+            "names": [
+              "UPDATE_PROMPT",
+              "HUD prompt update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770ee0",
+            "names": [
+              "CLEAR_PROMPT",
+              "HUD prompt clear"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x009bbb20",
+            "names": [
+              "GET_HUD_OBJECT",
+              "HUD object"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00aa8840",
+            "names": [
+              "ACTIVATE",
+              "rigid body activate"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fd2d0",
+            "names": [
+              "LUAL_OPENLIB",
+              "luaL_openlib"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fe1a0",
+            "names": [
+              "LUAL_LOADSTRING",
+              "luaL_loadstring"
+            ],
+            "type": "code_signature"
+          }
+        ],
+        "failed_checks": []
+      }
+    },
+    {
+      "id": "before-round10",
+      "path": "C:\\Saboteur\\The Saboteur\\Saboteur.exe.before-round10",
+      "file_name": "Saboteur.exe.before-round10",
+      "role": "backup: pre-round-10 patched state",
+      "status": "known-community-patched",
+      "status_label": "known-community-patched",
+      "status_evidence": "sha256 15f5ef3fcd5c311c259f3664c9ec7f00ad622535272fa72af32da2671ccf60fe is the 'user's patched exe' named in tools/sab_asi/src/lib.rs:681. 305 bytes differ from the GOG-family reference in 15 runs; no claimed site touched.",
+      "identity": {
+        "sha256": "15f5ef3fcd5c311c259f3664c9ec7f00ad622535272fa72af32da2671ccf60fe",
+        "size": 14834176,
+        "pe_timestamp": 1260570238,
+        "pe_timestamp_utc": "2009-12-11T22:23:58Z",
+        "size_of_image": 19122752,
+        "image_base": "0x00400000",
+        "machine": "0x014c (i386)",
+        "aslr_capable_flag": false,
+        "number_of_sections": 5,
+        "sections": [
+          {
+            "name": ".text",
+            "virtual_address": "0x00001000",
+            "virtual_size": 11993088,
+            "raw_size": 11992591
+          },
+          {
+            "name": ".rdata",
+            "virtual_address": "0x00b71000",
+            "virtual_size": 1703936,
+            "raw_size": 1701740
+          },
+          {
+            "name": ".data",
+            "virtual_address": "0x00d11000",
+            "virtual_size": 5132288,
+            "raw_size": 847451
+          },
+          {
+            "name": ".rsrc",
+            "virtual_address": "0x011f6000",
+            "virtual_size": 24576,
+            "raw_size": 24576
+          },
+          {
+            "name": ".secu",
+            "virtual_address": "0x011fc000",
+            "virtual_size": 264768,
+            "raw_size": 266240
+          }
+        ],
+        "version_resource": {
+          "status": "parsed",
+          "file_version": "1.0.0.1",
+          "product_version": "1.0.0.1",
+          "strings": {
+            "CompanyName": "Electronic Arts",
+            "FileDescription": "Saboteur.exe",
+            "FileVersion": "1, 0, 0, 1",
+            "InternalName": "Wildstar",
+            "LegalCopyright": "Electronic Arts LLC.",
+            "OriginalFilename": "Saboteur.exe",
+            "ProductName": "The Saboteur\u2122",
+            "ProductVersion": "1.0"
+          }
+        }
+      },
+      "verification": {
+        "result": "PASS",
+        "addresses": 36,
+        "byte_checks_total": 22,
+        "byte_checks_passed": 22,
+        "byte_checks_failed": 0,
+        "structural_only": 16,
+        "warnings": 0,
+        "errors": 0,
+        "passed_checks": [
+          {
+            "va_hex": "0x004011d0",
+            "names": [
+              "LUA_GETTOP",
+              "lua_gettop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004011e0",
+            "names": [
+              "LUA_SETTOP",
+              "lua_settop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00401510",
+            "names": [
+              "LUA_TONUMBER",
+              "lua_tonumber"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00408310",
+            "names": [
+              "LUA_PCALL",
+              "lua_pcall"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004997f0",
+            "names": [
+              "ITEM_IN_HAND",
+              "item in hand"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004ffa50",
+            "names": [
+              "GO_RAGDOLL",
+              "go-ragdoll"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00575b20",
+            "names": [
+              "STATE_SET_ACQUIRED",
+              "ragdoll state acquire flag"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0058ea90",
+            "names": [
+              "SET_BODY",
+              "ragdoll body setter"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x006ac630",
+            "names": [
+              "LUA_TOLSTRING",
+              "lua_tolstring"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x006f8a90",
+            "names": [
+              "REGISTER_BINDINGS",
+              "Lua binding publish"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0076fa00",
+            "names": [
+              "HAS_PROMPT",
+              "HUD prompt exists"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770870",
+            "names": [
+              "ADD_PROMPT",
+              "HUD prompt add"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x007709f0",
+            "names": [
+              "UPDATE_PROMPT",
+              "HUD prompt update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770ee0",
+            "names": [
+              "CLEAR_PROMPT",
+              "HUD prompt clear"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x009bbb20",
+            "names": [
+              "GET_HUD_OBJECT",
+              "HUD object"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00aa8840",
+            "names": [
+              "ACTIVATE",
+              "rigid body activate"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fd2d0",
+            "names": [
+              "LUAL_OPENLIB",
+              "luaL_openlib"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fe1a0",
+            "names": [
+              "LUAL_LOADSTRING",
+              "luaL_loadstring"
+            ],
+            "type": "code_signature"
+          }
+        ],
+        "failed_checks": []
+      },
+      "vs_reference": {
+        "reference_id": "keepdisguise-orig",
+        "same_16_byte_windows": 28,
+        "differing_16_byte_windows": 0,
+        "unreadable_bss_windows": 8,
+        "whole_file": {
+          "total_differing_bytes": 305,
+          "differing_runs": 15,
+          "claimed_sites_affected": 0,
+          "claimed_site_overlaps": [],
+          "largest_runs": [
+            {
+              "file_offset": "0x001a0de0",
+              "length": 101,
+              "va": "0x005a1be0"
+            },
+            {
+              "file_offset": "0x0027ff00",
+              "length": 66,
+              "va": "0x00680d00"
+            },
+            {
+              "file_offset": "0x000002e0",
+              "length": 43,
+              "va": "0x004010e0"
+            },
+            {
+              "file_offset": "0x00496670",
+              "length": 28,
+              "va": "0x00897470"
+            },
+            {
+              "file_offset": "0x001a1100",
+              "length": 19,
+              "va": "0x005a1f00"
+            },
+            {
+              "file_offset": "0x004963f0",
+              "length": 9,
+              "va": "0x008971f0"
+            },
+            {
+              "file_offset": "0x001a6c8c",
+              "length": 6,
+              "va": "0x005a7a8c"
+            },
+            {
+              "file_offset": "0x0042abe0",
+              "length": 6,
+              "va": "0x0082b9e0"
+            },
+            {
+              "file_offset": "0x0049d5ad",
+              "length": 6,
+              "va": "0x0089e3ad"
+            },
+            {
+              "file_offset": "0x0049668d",
+              "length": 5,
+              "va": "0x0089748d"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "before-onewhistle",
+      "path": "C:\\Saboteur\\The Saboteur\\Saboteur.exe.before-onewhistle",
+      "file_name": "Saboteur.exe.before-onewhistle",
+      "role": "backup: 2026-10-26 installed state",
+      "status": "known-community-patched",
+      "status_label": "known-community-patched",
+      "status_evidence": "sha256 6b706728730cd6bff2d5531d38cf90321edde4d624934811b67ec3c5332c0498 matches the installed exe documented in saboteur-camera-mod/HANDOFF.md:12 ('GOG + Keep Disguise + Free Orbit'). 79 bytes differ from the GOG-family reference in 5 runs; no claimed site touched.",
+      "identity": {
+        "sha256": "6b706728730cd6bff2d5531d38cf90321edde4d624934811b67ec3c5332c0498",
+        "size": 14834176,
+        "pe_timestamp": 1260570238,
+        "pe_timestamp_utc": "2009-12-11T22:23:58Z",
+        "size_of_image": 19122752,
+        "image_base": "0x00400000",
+        "machine": "0x014c (i386)",
+        "aslr_capable_flag": false,
+        "number_of_sections": 5,
+        "sections": [
+          {
+            "name": ".text",
+            "virtual_address": "0x00001000",
+            "virtual_size": 11993088,
+            "raw_size": 11992591
+          },
+          {
+            "name": ".rdata",
+            "virtual_address": "0x00b71000",
+            "virtual_size": 1703936,
+            "raw_size": 1701740
+          },
+          {
+            "name": ".data",
+            "virtual_address": "0x00d11000",
+            "virtual_size": 5132288,
+            "raw_size": 847451
+          },
+          {
+            "name": ".rsrc",
+            "virtual_address": "0x011f6000",
+            "virtual_size": 24576,
+            "raw_size": 24576
+          },
+          {
+            "name": ".secu",
+            "virtual_address": "0x011fc000",
+            "virtual_size": 264768,
+            "raw_size": 266240
+          }
+        ],
+        "version_resource": {
+          "status": "parsed",
+          "file_version": "1.0.0.1",
+          "product_version": "1.0.0.1",
+          "strings": {
+            "CompanyName": "Electronic Arts",
+            "FileDescription": "Saboteur.exe",
+            "FileVersion": "1, 0, 0, 1",
+            "InternalName": "Wildstar",
+            "LegalCopyright": "Electronic Arts LLC.",
+            "OriginalFilename": "Saboteur.exe",
+            "ProductName": "The Saboteur\u2122",
+            "ProductVersion": "1.0"
+          }
+        }
+      },
+      "verification": {
+        "result": "PASS",
+        "addresses": 36,
+        "byte_checks_total": 22,
+        "byte_checks_passed": 22,
+        "byte_checks_failed": 0,
+        "structural_only": 16,
+        "warnings": 0,
+        "errors": 0,
+        "passed_checks": [
+          {
+            "va_hex": "0x004011d0",
+            "names": [
+              "LUA_GETTOP",
+              "lua_gettop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004011e0",
+            "names": [
+              "LUA_SETTOP",
+              "lua_settop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00401510",
+            "names": [
+              "LUA_TONUMBER",
+              "lua_tonumber"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00408310",
+            "names": [
+              "LUA_PCALL",
+              "lua_pcall"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004997f0",
+            "names": [
+              "ITEM_IN_HAND",
+              "item in hand"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004ffa50",
+            "names": [
+              "GO_RAGDOLL",
+              "go-ragdoll"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00575b20",
+            "names": [
+              "STATE_SET_ACQUIRED",
+              "ragdoll state acquire flag"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0058ea90",
+            "names": [
+              "SET_BODY",
+              "ragdoll body setter"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x006ac630",
+            "names": [
+              "LUA_TOLSTRING",
+              "lua_tolstring"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x006f8a90",
+            "names": [
+              "REGISTER_BINDINGS",
+              "Lua binding publish"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0076fa00",
+            "names": [
+              "HAS_PROMPT",
+              "HUD prompt exists"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770870",
+            "names": [
+              "ADD_PROMPT",
+              "HUD prompt add"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x007709f0",
+            "names": [
+              "UPDATE_PROMPT",
+              "HUD prompt update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770ee0",
+            "names": [
+              "CLEAR_PROMPT",
+              "HUD prompt clear"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x009bbb20",
+            "names": [
+              "GET_HUD_OBJECT",
+              "HUD object"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00aa8840",
+            "names": [
+              "ACTIVATE",
+              "rigid body activate"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fd2d0",
+            "names": [
+              "LUAL_OPENLIB",
+              "luaL_openlib"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fe1a0",
+            "names": [
+              "LUAL_LOADSTRING",
+              "luaL_loadstring"
+            ],
+            "type": "code_signature"
+          }
+        ],
+        "failed_checks": []
+      },
+      "vs_reference": {
+        "reference_id": "keepdisguise-orig",
+        "same_16_byte_windows": 28,
+        "differing_16_byte_windows": 0,
+        "unreadable_bss_windows": 8,
+        "whole_file": {
+          "total_differing_bytes": 79,
+          "differing_runs": 5,
+          "claimed_sites_affected": 0,
+          "claimed_site_overlaps": [],
+          "largest_runs": [
+            {
+              "file_offset": "0x0027ff00",
+              "length": 66,
+              "va": "0x00680d00"
+            },
+            {
+              "file_offset": "0x0049786f",
+              "length": 5,
+              "va": "0x0089866f"
+            },
+            {
+              "file_offset": "0x00160f4c",
+              "length": 4,
+              "va": "0x00561d4c"
+            },
+            {
+              "file_offset": "0x00160f51",
+              "length": 2,
+              "va": "0x00561d51"
+            },
+            {
+              "file_offset": "0x001661d0",
+              "length": 2,
+              "va": "0x00566fd0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "freeorbit-A63AA9F9",
+      "path": "C:\\Saboteur\\The Saboteur\\Saboteur.exe.freeorbit-A63AA9F9",
+      "file_name": "Saboteur.exe.freeorbit-A63AA9F9",
+      "role": "backup: Free Orbit patch state",
+      "status": "known-community-patched",
+      "status_label": "known-community-patched",
+      "status_evidence": "FileName suffix equals its own sha256 prefix (a63aa9f9...); 5 bytes differ from the GOG-family reference in one run at VA 0x0089866f - the Free Orbit patch site. No claimed site touched.",
+      "identity": {
+        "sha256": "a63aa9f937e6f1ff1571c9ddcdbfa96c14d62ae8ef4d63cbe00f79e17094eef3",
+        "size": 14834176,
+        "pe_timestamp": 1260570238,
+        "pe_timestamp_utc": "2009-12-11T22:23:58Z",
+        "size_of_image": 19122752,
+        "image_base": "0x00400000",
+        "machine": "0x014c (i386)",
+        "aslr_capable_flag": false,
+        "number_of_sections": 5,
+        "sections": [
+          {
+            "name": ".text",
+            "virtual_address": "0x00001000",
+            "virtual_size": 11993088,
+            "raw_size": 11992591
+          },
+          {
+            "name": ".rdata",
+            "virtual_address": "0x00b71000",
+            "virtual_size": 1703936,
+            "raw_size": 1701740
+          },
+          {
+            "name": ".data",
+            "virtual_address": "0x00d11000",
+            "virtual_size": 5132288,
+            "raw_size": 847451
+          },
+          {
+            "name": ".rsrc",
+            "virtual_address": "0x011f6000",
+            "virtual_size": 24576,
+            "raw_size": 24576
+          },
+          {
+            "name": ".secu",
+            "virtual_address": "0x011fc000",
+            "virtual_size": 264768,
+            "raw_size": 266240
+          }
+        ],
+        "version_resource": {
+          "status": "parsed",
+          "file_version": "1.0.0.1",
+          "product_version": "1.0.0.1",
+          "strings": {
+            "CompanyName": "Electronic Arts",
+            "FileDescription": "Saboteur.exe",
+            "FileVersion": "1, 0, 0, 1",
+            "InternalName": "Wildstar",
+            "LegalCopyright": "Electronic Arts LLC.",
+            "OriginalFilename": "Saboteur.exe",
+            "ProductName": "The Saboteur\u2122",
+            "ProductVersion": "1.0"
+          }
+        }
+      },
+      "verification": {
+        "result": "PASS",
+        "addresses": 36,
+        "byte_checks_total": 22,
+        "byte_checks_passed": 22,
+        "byte_checks_failed": 0,
+        "structural_only": 16,
+        "warnings": 0,
+        "errors": 0,
+        "passed_checks": [
+          {
+            "va_hex": "0x004011d0",
+            "names": [
+              "LUA_GETTOP",
+              "lua_gettop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004011e0",
+            "names": [
+              "LUA_SETTOP",
+              "lua_settop"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00401510",
+            "names": [
+              "LUA_TONUMBER",
+              "lua_tonumber"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00408310",
+            "names": [
+              "LUA_PCALL",
+              "lua_pcall"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004997f0",
+            "names": [
+              "ITEM_IN_HAND",
+              "item in hand"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x004ffa50",
+            "names": [
+              "GO_RAGDOLL",
+              "go-ragdoll"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00575b20",
+            "names": [
+              "STATE_SET_ACQUIRED",
+              "ragdoll state acquire flag"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0058ea90",
+            "names": [
+              "SET_BODY",
+              "ragdoll body setter"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00590db0",
+            "names": [
+              "RAGDOLL_UPDATE",
+              "ragdoll update"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00671ae0",
+            "names": [
+              "GAME_CAMERA_TICK",
+              "WSGameCamera tick"
+            ],
+            "type": "prologue"
+          },
+          {
+            "va_hex": "0x006ac630",
+            "names": [
+              "LUA_TOLSTRING",
+              "lua_tolstring"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x006f8a90",
+            "names": [
+              "REGISTER_BINDINGS",
+              "Lua binding publish"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x0076fa00",
+            "names": [
+              "HAS_PROMPT",
+              "HUD prompt exists"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770870",
+            "names": [
+              "ADD_PROMPT",
+              "HUD prompt add"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x007709f0",
+            "names": [
+              "UPDATE_PROMPT",
+              "HUD prompt update"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00770ee0",
+            "names": [
+              "CLEAR_PROMPT",
+              "HUD prompt clear"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x009bbb20",
+            "names": [
+              "GET_HUD_OBJECT",
+              "HUD object"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x00aa8840",
+            "names": [
+              "ACTIVATE",
+              "rigid body activate"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fd2d0",
+            "names": [
+              "LUAL_OPENLIB",
+              "luaL_openlib"
+            ],
+            "type": "code_signature"
+          },
+          {
+            "va_hex": "0x015fe1a0",
+            "names": [
+              "LUAL_LOADSTRING",
+              "luaL_loadstring"
+            ],
+            "type": "code_signature"
+          }
+        ],
+        "failed_checks": []
+      },
+      "vs_reference": {
+        "reference_id": "keepdisguise-orig",
+        "same_16_byte_windows": 28,
+        "differing_16_byte_windows": 0,
+        "unreadable_bss_windows": 8,
+        "whole_file": {
+          "total_differing_bytes": 5,
+          "differing_runs": 1,
+          "claimed_sites_affected": 0,
+          "claimed_site_overlaps": [],
+          "largest_runs": [
+            {
+              "file_offset": "0x0049786f",
+              "length": 5,
+              "va": "0x0089866f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

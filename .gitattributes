@@ -1,0 +1,19 @@
+# Deterministic checkout rules for SABSE.
+#
+# Whole-file hashes of frozen fixtures and the vendored Lua distribution are part of the build/test
+# contract (audit MF1): git must not normalise their line endings, or a clean checkout cannot build
+# (vendored-Lua integrity check) or validate the catalogue (fixture sha256 checks).
+* text=auto
+
+*.rs   text eol=lf
+*.toml text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.py   text eol=lf
+*.lua  text eol=lf
+*.ps1  text eol=crlf
+
+# Frozen, byte-identical artifacts: no conversion at all.
+crates/sabse-fakehost/third_party/** -text
+fixtures/** -text
+sabse/fixtures/** -text

@@ -1,0 +1,4 @@
+LIBRARY LegacyPlugin
+EXPORTS
+    SABSEPlugin_Info DATA
+    SABSEPlugin_Load

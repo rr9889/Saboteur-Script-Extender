@@ -1,0 +1,2 @@
+name	va	fingerprint	evidence
+lua_pushstring	00401850	51 53 55 8b 6c 24 14 85 ed 56 57 75	../sabse-research/script-surface/evidence/lua_capi_table.tsv row lua_pushstring PROVEN; fingerprint read 2026-11-17 from supported installed exe

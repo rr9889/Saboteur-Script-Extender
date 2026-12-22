@@ -1,0 +1,30 @@
+[package]
+name = "sabse-fakehost"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Offline test host: stock Lua 5.1.0 built with LUA_NUMBER=float + a synthetic 26-table _G, driving SABSE core logic without the game."
+build = "build.rs"
+
+[lib]
+name = "sabse_fakehost"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sabse-fakehost"
+path = "src/main.rs"
+
+[dependencies]
+sabse-core = { path = "../sabse-core" }
+sabse-catalogue = { workspace = true }
+sabse-modmodel = { workspace = true }
+
+[build-dependencies]
+# Compiles the vendored, float-configured Lua 5.1.0 as a static library (see build.rs and
+# third_party/ABI_CONFIG.md). `cc` locates MSVC itself (vswhere) and auto-selects the x86
+# toolchain for the pinned i686-pc-windows-msvc target.
+cc = "1"
+# The generated catalogue data (26 tables / 898 bindings) is taken from the workspace catalogue
+# crate (frozen decision D6: single source of truth for engine facts), not from a private JSON
+# reader. The fake host cross-checks the crate's provenance SHA-256 against FREEZE.md.
+sabse-catalogue = { workspace = true }

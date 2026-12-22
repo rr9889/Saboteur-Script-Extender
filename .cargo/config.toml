@@ -1,0 +1,9 @@
+# The Saboteur is a 32-bit process: every artifact that can end up in the game
+# process MUST be i686. The workspace pins the target so a bare `cargo build`
+# can never produce an x64 DLL by accident.
+[build]
+target = "i686-pc-windows-msvc"
+
+[target.i686-pc-windows-msvc]
+# Static CRT: the game directory must not depend on a VC++ redistributable.
+rustflags = ["-C", "target-feature=+crt-static"]

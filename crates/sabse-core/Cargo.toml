@@ -1,0 +1,18 @@
+[package]
+name = "sabse-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SABSE core (SABSE.asi): loader, identity/signature gate, logger, config, VM/exec seams, console/mod integration."
+
+[lib]
+# cdylib: the artifact that can be installed as SABSE.asi.
+# rlib: lets the offline fake host (and tests) drive the same code without a game.
+name = "sabse_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sabse-catalogue = { workspace = true }
+sabse-modmodel = { workspace = true }
+minhook-sys = "0.1"
+

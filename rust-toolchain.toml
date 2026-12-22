@@ -1,0 +1,6 @@
+[toolchain]
+# `stable` is intentional: this host's stable is rustc/cargo 1.95.0 (recorded in docs/TOOLCHAIN.md).
+# For a release build, pin the exact version in CI from docs/TOOLCHAIN.md.
+channel = "stable"
+targets = ["i686-pc-windows-msvc"]
+profile = "minimal"

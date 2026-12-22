@@ -1,0 +1,1927 @@
+{
+  "schema": "sabse-address-table/1",
+  "purpose": "Machine-checked address assumptions of the sab_asi in-process stack, for offline verification against Saboteur.exe builds (SABSE supported-build contract v0).",
+  "generated_by": "sabse-research/in-process-audit/address-table/extract_addresses.py",
+  "method": {
+    "claims_parsed_from": "Rust consts (image-range only), EXPECTED_CODE signature array, feature prologue arrays, install() create() sites, doc-comment VA mentions",
+    "not_parsed": "inline numeric transmutes without a named const; VAs quoted only in docs outside the crate; values below 0x400000 are treated as field offsets/flags, not VAs"
+  },
+  "image": {
+    "base_va": 4194304,
+    "base_va_hex": "0x00400000",
+    "max_plausible_va": "0x04000000"
+  },
+  "source_manifest": {
+    "files": [
+      {
+        "path": "src/bodydrag/input.rs",
+        "sha256": "5806eb851c65ecfb75a01d5f36493942af78e681e2d17ea879e5a28dcb29b7b7",
+        "lines": 137
+      },
+      {
+        "path": "src/bodydrag/lifecycle.rs",
+        "sha256": "8e18b063a5d578bbe57d8dadbd20238cf438830e1f5a12d502f2263bbe957454",
+        "lines": 768
+      },
+      {
+        "path": "src/bodydrag/perf.rs",
+        "sha256": "5301a8039921d1be5b19e6a52113788a1bffd2a430979abdb8317e97fe771130",
+        "lines": 143
+      },
+      {
+        "path": "src/bodydrag/prompt.rs",
+        "sha256": "53ff9935f12721d637e54c6584c7ecda210d3b761c2bb100375d80c7994e294c",
+        "lines": 147
+      },
+      {
+        "path": "src/bodydrag/voice.rs",
+        "sha256": "f8c534185184e7ca5788ae83a6dfda18b7cf32c81edf43a2e03f44ae28a1925e",
+        "lines": 523
+      },
+      {
+        "path": "src/bodydrag.rs",
+        "sha256": "7d8e1e02ffb6acf999d33fd6504da49d7120874746fb1d26dbb7171a9a3f28b2",
+        "lines": 2216
+      },
+      {
+        "path": "src/debugmsg.rs",
+        "sha256": "91c2f1628fb7e971581245728df73047d7ba2ea43e3de75a4be9e837c5055f02",
+        "lines": 167
+      },
+      {
+        "path": "src/holdup.rs",
+        "sha256": "62eb0a9b0940d426cacceab5a1423ad35caf4dd8e706747798f7e635ea9c1928",
+        "lines": 171
+      },
+      {
+        "path": "src/lib.rs",
+        "sha256": "3437adc4c2e9ed16b44228782498ab061c07671cffa8ccc833d77326b1772302",
+        "lines": 858
+      }
+    ],
+    "signature_array_entries": 20
+  },
+  "summary": {
+    "addresses": 36,
+    "hooks": 5,
+    "direct_calls": 6,
+    "global_reads": 8,
+    "data_references": 1,
+    "code_signatures": 16,
+    "unknown_engine_refs": 0,
+    "verified_checks": 22,
+    "documented_only": 44
+  },
+  "hooks": [
+    {
+      "hook_const": "BODY_SETUP",
+      "target_expr": "addrs::BODY_SETUP",
+      "detour": "body_setup_detour",
+      "va": 5342352,
+      "source_line": 728,
+      "install_gate": "dev-feature + sentinel file (sab_probe_bodysetup.on)",
+      "enclosing_blocks": [
+        "unsafe fn install() -> Result<(), String> {",
+        "if cfg!(feature = \"dev\") && game_file(\"sab_probe_bodysetup.on\").exists() {"
+      ],
+      "source_file": "src/lib.rs"
+    },
+    {
+      "hook_const": "REGISTER_BINDINGS",
+      "target_expr": "addrs::REGISTER_BINDINGS",
+      "detour": "reg_bindings_detour",
+      "va": 7309968,
+      "source_line": 735,
+      "install_gate": "dev-feature",
+      "enclosing_blocks": [
+        "unsafe fn install() -> Result<(), String> {",
+        "if cfg!(feature = \"dev\") {"
+      ],
+      "source_file": "src/lib.rs"
+    },
+    {
+      "hook_const": "LUA_PCALL",
+      "target_expr": "addrs::LUA_PCALL",
+      "detour": "pcall_detour",
+      "va": 4227856,
+      "source_line": 739,
+      "install_gate": "always",
+      "enclosing_blocks": [
+        "unsafe fn install() -> Result<(), String> {"
+      ],
+      "source_file": "src/lib.rs"
+    },
+    {
+      "hook_const": "GAME_CAMERA_TICK",
+      "target_expr": "addrs::GAME_CAMERA_TICK",
+      "detour": "tick_detour",
+      "va": 6757088,
+      "source_line": 745,
+      "install_gate": "always + prologue-checked (TICK_PROLOGUE)",
+      "enclosing_blocks": [
+        "unsafe fn install() -> Result<(), String> {",
+        "if seen == TICK_PROLOGUE {"
+      ],
+      "source_file": "src/lib.rs"
+    },
+    {
+      "hook_const": "RAGDOLL_UPDATE",
+      "target_expr": "bodydrag::RAGDOLL_UPDATE",
+      "detour": "bodydrag::update_detour",
+      "va": 5836208,
+      "source_line": 755,
+      "install_gate": "always + prologue-checked (RAGDOLL_PROLOGUE)",
+      "enclosing_blocks": [
+        "unsafe fn install() -> Result<(), String> {",
+        "if seen == RAGDOLL_PROLOGUE {"
+      ],
+      "source_file": "src/lib.rs"
+    }
+  ],
+  "prologues": [
+    {
+      "name": "TICK_PROLOGUE",
+      "bytes": [
+        85,
+        139,
+        236,
+        131,
+        236,
+        8
+      ],
+      "source_file": "src/lib.rs",
+      "source_line": 742,
+      "target_hint": "GAME_CAMERA_TICK",
+      "target_va": 6757088,
+      "target_va_hex": "0x00671ae0"
+    },
+    {
+      "name": "RAGDOLL_PROLOGUE",
+      "bytes": [
+        85,
+        139,
+        236,
+        131,
+        228,
+        240
+      ],
+      "source_file": "src/lib.rs",
+      "source_line": 752,
+      "target_hint": "RAGDOLL_UPDATE",
+      "target_va": 5836208,
+      "target_va_hex": "0x00590db0"
+    }
+  ],
+  "addresses": [
+    {
+      "va": 4198864,
+      "va_hex": "0x004011d0",
+      "names": [
+        "LUA_GETTOP",
+        "lua_gettop"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 55,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 700,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        139,
+        76,
+        36,
+        4,
+        139,
+        65,
+        8,
+        43
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            139,
+            76,
+            36,
+            4,
+            139,
+            65,
+            8,
+            43
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 700
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 4198880,
+      "va_hex": "0x004011e0",
+      "names": [
+        "LUA_SETTOP",
+        "lua_settop"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 53,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 699,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        233,
+        75,
+        179,
+        31,
+        1,
+        144,
+        204,
+        204
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            233,
+            75,
+            179,
+            31,
+            1,
+            144,
+            204,
+            204
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 699
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 4199696,
+      "va_hex": "0x00401510",
+      "names": [
+        "LUA_TONUMBER",
+        "lua_tonumber"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 59,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 702,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        139,
+        76,
+        36,
+        8,
+        139,
+        84,
+        36,
+        4
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            139,
+            76,
+            36,
+            8,
+            139,
+            84,
+            36,
+            4
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 702
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 4200368,
+      "va_hex": "0x004017b0",
+      "names": [
+        "LUA_PUSHNIL"
+      ],
+      "kind": "direct_call",
+      "sources": [
+        {
+          "file": "src/holdup.rs",
+          "line": 28,
+          "claim": "direct_call"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "direct engine call",
+      "verify": true
+    },
+    {
+      "va": 4200400,
+      "va_hex": "0x004017d0",
+      "names": [
+        "LUA_PUSHNUMBER"
+      ],
+      "kind": "direct_call",
+      "sources": [
+        {
+          "file": "src/holdup.rs",
+          "line": 27,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 64,
+          "claim": "direct_call"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "direct engine call",
+      "verify": true
+    },
+    {
+      "va": 4200912,
+      "va_hex": "0x004019d0",
+      "names": [
+        "LUA_PUSHLIGHTUSERDATA"
+      ],
+      "kind": "direct_call",
+      "sources": [
+        {
+          "file": "src/holdup.rs",
+          "line": 26,
+          "claim": "direct_call"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "direct engine call",
+      "verify": true
+    },
+    {
+      "va": 4227856,
+      "va_hex": "0x00408310",
+      "names": [
+        "LUA_PCALL",
+        "lua_pcall"
+      ],
+      "kind": "hook_site",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 49,
+          "claim": "hook_site"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 684,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        85,
+        235,
+        19,
+        204,
+        204,
+        204,
+        204,
+        204
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            85,
+            235,
+            19,
+            204,
+            204,
+            204,
+            204,
+            204
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 684
+          }
+        }
+      ],
+      "role": "hook",
+      "install_gate": "always",
+      "detour": "pcall_detour",
+      "hook_source": {
+        "file": "src/lib.rs",
+        "line": 739
+      },
+      "install_gate_blocks": [
+        "unsafe fn install() -> Result<(), String> {"
+      ],
+      "verify": true
+    },
+    {
+      "va": 4817984,
+      "va_hex": "0x00498440",
+      "names": [
+        "HANDLE_TO_OBJECT"
+      ],
+      "kind": "direct_call",
+      "sources": [
+        {
+          "file": "src/holdup.rs",
+          "line": 25,
+          "claim": "direct_call"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "direct engine call",
+      "verify": true
+    },
+    {
+      "va": 4823024,
+      "va_hex": "0x004997f0",
+      "names": [
+        "ITEM_IN_HAND",
+        "item in hand"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag.rs",
+          "line": 1646,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 691,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        139,
+        81,
+        4,
+        87,
+        139,
+        122,
+        4,
+        51
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            139,
+            81,
+            4,
+            87,
+            139,
+            122,
+            4,
+            51
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 691
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 5030704,
+      "va_hex": "0x004cc330",
+      "names": [
+        "LUA_TOUSERDATA"
+      ],
+      "kind": "direct_call",
+      "sources": [
+        {
+          "file": "src/holdup.rs",
+          "line": 29,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 67,
+          "claim": "direct_call"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "direct engine call",
+      "verify": true
+    },
+    {
+      "va": 5241424,
+      "va_hex": "0x004ffa50",
+      "names": [
+        "GO_RAGDOLL",
+        "go-ragdoll"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag/lifecycle.rs",
+          "line": 17,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 687,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        129,
+        236,
+        132,
+        0,
+        0,
+        0,
+        86,
+        139
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            129,
+            236,
+            132,
+            0,
+            0,
+            0,
+            86,
+            139
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 687
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 5342352,
+      "va_hex": "0x00518490",
+      "names": [
+        "BODY_SETUP"
+      ],
+      "kind": "hook_site",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 36,
+          "claim": "hook_site"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "hook",
+      "install_gate": "dev-feature + sentinel file (sab_probe_bodysetup.on)",
+      "detour": "body_setup_detour",
+      "hook_source": {
+        "file": "src/lib.rs",
+        "line": 728
+      },
+      "install_gate_blocks": [
+        "unsafe fn install() -> Result<(), String> {",
+        "if cfg!(feature = \"dev\") && game_file(\"sab_probe_bodysetup.on\").exists() {"
+      ],
+      "verify": true
+    },
+    {
+      "va": 5724960,
+      "va_hex": "0x00575b20",
+      "names": [
+        "STATE_SET_ACQUIRED",
+        "ragdoll state acquire flag"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag/lifecycle.rs",
+          "line": 19,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 689,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        138,
+        68,
+        36,
+        4,
+        136,
+        129,
+        189,
+        0
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            138,
+            68,
+            36,
+            4,
+            136,
+            129,
+            189,
+            0
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 689
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 5827216,
+      "va_hex": "0x0058ea90",
+      "names": [
+        "SET_BODY",
+        "ragdoll body setter"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag/lifecycle.rs",
+          "line": 18,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 688,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        85,
+        139,
+        236,
+        131,
+        228,
+        240,
+        139,
+        129
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            85,
+            139,
+            236,
+            131,
+            228,
+            240,
+            139,
+            129
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 688
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 5836208,
+      "va_hex": "0x00590db0",
+      "names": [
+        "RAGDOLL_UPDATE",
+        "ragdoll update"
+      ],
+      "kind": "hook_site",
+      "sources": [
+        {
+          "file": "src/bodydrag.rs",
+          "line": 40,
+          "claim": "hook_site"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 686,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        85,
+        139,
+        236,
+        131,
+        228,
+        240,
+        100,
+        161
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            85,
+            139,
+            236,
+            131,
+            228,
+            240,
+            100,
+            161
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 686
+          }
+        },
+        {
+          "type": "prologue",
+          "bytes": [
+            85,
+            139,
+            236,
+            131,
+            228,
+            240
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 752
+          }
+        }
+      ],
+      "role": "hook",
+      "install_gate": "always + prologue-checked (RAGDOLL_PROLOGUE)",
+      "detour": "bodydrag::update_detour",
+      "hook_source": {
+        "file": "src/lib.rs",
+        "line": 755
+      },
+      "install_gate_blocks": [
+        "unsafe fn install() -> Result<(), String> {",
+        "if seen == RAGDOLL_PROLOGUE {"
+      ],
+      "prologue": {
+        "name": "RAGDOLL_PROLOGUE",
+        "bytes": [
+          85,
+          139,
+          236,
+          131,
+          228,
+          240
+        ],
+        "source": {
+          "file": "src/lib.rs",
+          "line": 752
+        }
+      },
+      "verify": true
+    },
+    {
+      "va": 6757088,
+      "va_hex": "0x00671ae0",
+      "names": [
+        "GAME_CAMERA_TICK",
+        "WSGameCamera tick"
+      ],
+      "kind": "hook_site",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 75,
+          "claim": "hook_site"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 685,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        85,
+        139,
+        236,
+        131,
+        236,
+        8,
+        137,
+        77
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            85,
+            139,
+            236,
+            131,
+            236,
+            8,
+            137,
+            77
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 685
+          }
+        },
+        {
+          "type": "prologue",
+          "bytes": [
+            85,
+            139,
+            236,
+            131,
+            236,
+            8
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 742
+          }
+        }
+      ],
+      "role": "hook",
+      "install_gate": "always + prologue-checked (TICK_PROLOGUE)",
+      "detour": "tick_detour",
+      "hook_source": {
+        "file": "src/lib.rs",
+        "line": 745
+      },
+      "install_gate_blocks": [
+        "unsafe fn install() -> Result<(), String> {",
+        "if seen == TICK_PROLOGUE {"
+      ],
+      "prologue": {
+        "name": "TICK_PROLOGUE",
+        "bytes": [
+          85,
+          139,
+          236,
+          131,
+          236,
+          8
+        ],
+        "source": {
+          "file": "src/lib.rs",
+          "line": 742
+        }
+      },
+      "verify": true
+    },
+    {
+      "va": 6799520,
+      "va_hex": "0x0067c0a0",
+      "names": [
+        "OBJECT_RESOLVE"
+      ],
+      "kind": "direct_call",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 69,
+          "claim": "direct_call"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "direct engine call",
+      "verify": true
+    },
+    {
+      "va": 6997552,
+      "va_hex": "0x006ac630",
+      "names": [
+        "LUA_TOLSTRING",
+        "lua_tolstring"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 57,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 701,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        83,
+        85,
+        139,
+        108,
+        36,
+        16,
+        86,
+        87
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            83,
+            85,
+            139,
+            108,
+            36,
+            16,
+            86,
+            87
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 701
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 7309968,
+      "va_hex": "0x006f8a90",
+      "names": [
+        "REGISTER_BINDINGS",
+        "Lua binding publish"
+      ],
+      "kind": "hook_site",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 41,
+          "claim": "hook_site"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 683,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        83,
+        85,
+        86,
+        87,
+        139,
+        241,
+        51,
+        255
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            83,
+            85,
+            86,
+            87,
+            139,
+            241,
+            51,
+            255
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 683
+          }
+        }
+      ],
+      "role": "hook",
+      "install_gate": "dev-feature",
+      "detour": "reg_bindings_detour",
+      "hook_source": {
+        "file": "src/lib.rs",
+        "line": 735
+      },
+      "install_gate_blocks": [
+        "unsafe fn install() -> Result<(), String> {",
+        "if cfg!(feature = \"dev\") {"
+      ],
+      "verify": true
+    },
+    {
+      "va": 7797248,
+      "va_hex": "0x0076fa00",
+      "names": [
+        "HAS_PROMPT",
+        "HUD prompt exists"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag/prompt.rs",
+          "line": 22,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 695,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        139,
+        84,
+        36,
+        4,
+        131,
+        250,
+        255,
+        116
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            139,
+            84,
+            36,
+            4,
+            131,
+            250,
+            255,
+            116
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 695
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 7800944,
+      "va_hex": "0x00770870",
+      "names": [
+        "ADD_PROMPT",
+        "HUD prompt add"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag/prompt.rs",
+          "line": 20,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 693,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        86,
+        139,
+        241,
+        131,
+        190,
+        136,
+        12,
+        0
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            86,
+            139,
+            241,
+            131,
+            190,
+            136,
+            12,
+            0
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 693
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 7801328,
+      "va_hex": "0x007709f0",
+      "names": [
+        "UPDATE_PROMPT",
+        "HUD prompt update"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag/prompt.rs",
+          "line": 21,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 694,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        233,
+        198,
+        26,
+        201,
+        255,
+        144,
+        86,
+        87
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            233,
+            198,
+            26,
+            201,
+            255,
+            144,
+            86,
+            87
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 694
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 7802592,
+      "va_hex": "0x00770ee0",
+      "names": [
+        "CLEAR_PROMPT",
+        "HUD prompt clear"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag/prompt.rs",
+          "line": 23,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 696,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        86,
+        139,
+        116,
+        36,
+        8,
+        131,
+        254,
+        255
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            86,
+            139,
+            116,
+            36,
+            8,
+            131,
+            254,
+            255
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 696
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 10205984,
+      "va_hex": "0x009bbb20",
+      "names": [
+        "GET_HUD_OBJECT",
+        "HUD object"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag/prompt.rs",
+          "line": 19,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 692,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        139,
+        68,
+        36,
+        4,
+        139,
+        68,
+        129,
+        52
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            139,
+            68,
+            36,
+            4,
+            139,
+            68,
+            129,
+            52
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 692
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 11176000,
+      "va_hex": "0x00aa8840",
+      "names": [
+        "ACTIVATE",
+        "rigid body activate"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/bodydrag.rs",
+          "line": 42,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 690,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        81,
+        86,
+        139,
+        241,
+        139,
+        142,
+        200,
+        0
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            81,
+            86,
+            139,
+            241,
+            139,
+            142,
+            200,
+            0
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 690
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 16430412,
+      "va_hex": "0x00fab54c",
+      "names": [
+        "STATE_RAGDOLL_VTABLE"
+      ],
+      "kind": "data_reference",
+      "sources": [
+        {
+          "file": "src/bodydrag.rs",
+          "line": 52,
+          "claim": "data_reference"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine read-only data reference",
+      "verify": true
+    },
+    {
+      "va": 19135792,
+      "va_hex": "0x0123fd30",
+      "names": [
+        "RING_BASE"
+      ],
+      "kind": "global_read",
+      "sources": [
+        {
+          "file": "src/bodydrag/lifecycle.rs",
+          "line": 22,
+          "claim": "global_read"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine global read",
+      "verify": true
+    },
+    {
+      "va": 19137320,
+      "va_hex": "0x01240328",
+      "names": [
+        "PLAYER_PTR"
+      ],
+      "kind": "global_read",
+      "sources": [
+        {
+          "file": "src/bodydrag.rs",
+          "line": 41,
+          "claim": "global_read"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine global read",
+      "verify": true
+    },
+    {
+      "va": 20061044,
+      "va_hex": "0x01321b74",
+      "names": [
+        "GAME_CAMERA_PTR"
+      ],
+      "kind": "global_read",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 79,
+          "claim": "global_read"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine global read",
+      "verify": true
+    },
+    {
+      "va": 20061048,
+      "va_hex": "0x01321b78",
+      "names": [
+        "GAME_CAMERA_COUNT"
+      ],
+      "kind": "global_read",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 80,
+          "claim": "global_read"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine global read",
+      "verify": true
+    },
+    {
+      "va": 20061848,
+      "va_hex": "0x01321e98",
+      "names": [
+        "ID_MAX_PTR"
+      ],
+      "kind": "global_read",
+      "sources": [
+        {
+          "file": "src/holdup.rs",
+          "line": 23,
+          "claim": "global_read"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine global read",
+      "verify": true
+    },
+    {
+      "va": 20061852,
+      "va_hex": "0x01321e9c",
+      "names": [
+        "ID_GEN_PTR"
+      ],
+      "kind": "global_read",
+      "sources": [
+        {
+          "file": "src/holdup.rs",
+          "line": 24,
+          "claim": "global_read"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine global read",
+      "verify": true
+    },
+    {
+      "va": 21227252,
+      "va_hex": "0x0143e6f4",
+      "names": [
+        "HIVE_PTR"
+      ],
+      "kind": "global_read",
+      "sources": [
+        {
+          "file": "src/holdup.rs",
+          "line": 18,
+          "claim": "global_read"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine global read",
+      "verify": true
+    },
+    {
+      "va": 21666580,
+      "va_hex": "0x014a9b14",
+      "names": [
+        "HUD_MANAGER"
+      ],
+      "kind": "global_read",
+      "sources": [
+        {
+          "file": "src/bodydrag/prompt.rs",
+          "line": 17,
+          "claim": "global_read"
+        }
+      ],
+      "expected_bytes": null,
+      "checks": [],
+      "role": "engine global read",
+      "verify": true
+    },
+    {
+      "va": 23057104,
+      "va_hex": "0x015fd2d0",
+      "names": [
+        "LUAL_OPENLIB",
+        "luaL_openlib"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 45,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 697,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        85,
+        235,
+        19,
+        204,
+        204,
+        204,
+        204,
+        204
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            85,
+            235,
+            19,
+            204,
+            204,
+            204,
+            204,
+            204
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 697
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    },
+    {
+      "va": 23060896,
+      "va_hex": "0x015fe1a0",
+      "names": [
+        "LUAL_LOADSTRING",
+        "luaL_loadstring"
+      ],
+      "kind": "code_signature",
+      "sources": [
+        {
+          "file": "src/lib.rs",
+          "line": 51,
+          "claim": "direct_call"
+        },
+        {
+          "file": "src/lib.rs",
+          "line": 698,
+          "claim": "code_signature"
+        }
+      ],
+      "expected_bytes": [
+        85,
+        235,
+        16,
+        204,
+        204,
+        204,
+        204,
+        204
+      ],
+      "checks": [
+        {
+          "type": "code_signature",
+          "bytes": [
+            85,
+            235,
+            16,
+            204,
+            204,
+            204,
+            204,
+            204
+          ],
+          "source": {
+            "file": "src/lib.rs",
+            "line": 698
+          }
+        }
+      ],
+      "role": "gated code signature (called by the mod)",
+      "verify": true
+    }
+  ],
+  "documented_only": [
+    {
+      "va": 10075392,
+      "source_file": "src/bodydrag/lifecycle.rs",
+      "source_line": 15,
+      "context": "/// it; with `force` it also runs for a human already in state 3. Callers: the explosion/impact handler 0x99bd00 and"
+    },
+    {
+      "va": 5735383,
+      "source_file": "src/bodydrag/lifecycle.rs",
+      "source_line": 16,
+      "context": "/// WSHumanStateRagdoll itself (0x5783d7: 0.0, 1.0, zero vectors, force 1)."
+    },
+    {
+      "va": 10205984,
+      "source_file": "src/bodydrag/prompt.rs",
+      "source_line": 4,
+      "context": "//!   0x009bbb20 thiscall(manager [0x014a9b14], slot 0x13) -> widget, ret 4"
+    },
+    {
+      "va": 21666580,
+      "source_file": "src/bodydrag/prompt.rs",
+      "source_line": 4,
+      "context": "//!   0x009bbb20 thiscall(manager [0x014a9b14], slot 0x13) -> widget, ret 4"
+    },
+    {
+      "va": 7800944,
+      "source_file": "src/bodydrag/prompt.rs",
+      "source_line": 6,
+      "context": "//!   0x00770870 thiscall(widget, f32 delay, f32 duration, *u16 text, *u16 target, u32 callback) -> id, ret 0x14"
+    },
+    {
+      "va": 7801328,
+      "source_file": "src/bodydrag/prompt.rs",
+      "source_line": 9,
+      "context": "//!   0x007709f0 thiscall(widget, id, f32 duration, *u16 text, *u16 target, u8 force) -> bool, ret 0x14"
+    },
+    {
+      "va": 7797248,
+      "source_file": "src/bodydrag/prompt.rs",
+      "source_line": 10,
+      "context": "//!   0x0076fa00 thiscall(widget, id) -> bool exists, ret 4 (ids at widget+0x78c, stride 0x138, 5 entries)"
+    },
+    {
+      "va": 7802592,
+      "source_file": "src/bodydrag/prompt.rs",
+      "source_line": 11,
+      "context": "//!   0x00770ee0 thiscall(widget, id) -> bool, ret 4: marks only that entry for native removal"
+    },
+    {
+      "va": 7800672,
+      "source_file": "src/bodydrag/prompt.rs",
+      "source_line": 39,
+      "context": "/// UTF-16, NUL-terminated, cut at MAX_UNITS. Angle brackets become parentheses: the native copy (0x770760) treats"
+    },
+    {
+      "va": 5836208,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 7,
+      "context": "//! - WSHumanRagdoll update `0x590db0`: thiscall(this, f32 dt, u32, void*), `ret 0xc`; called from the human"
+    },
+    {
+      "va": 5219361,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 8,
+      "context": "//!   update at `0x4fa421`, which stops running for a corpse once it settles. Owner human = `[this+0x348]`; the"
+    },
+    {
+      "va": 19137320,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 12,
+      "context": "//!   `[0x1240328]`."
+    },
+    {
+      "va": 5219249,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 15,
+      "context": "//! - Human position: motion component `human+0x950`, vfunc `+0x28` returns `*const [f32; 3]` (caller 0x4fa3b1)."
+    },
+    {
+      "va": 4788160,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 16,
+      "context": "//! - Heading (logged): float at `[human+0x10cc]+0x494`, forward = (sin, 0, cos) (`0x490fc0`, static RE)."
+    },
+    {
+      "va": 11176000,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 20,
+      "context": "//!   `0xaa8840` (thiscall); motion vtable `+0x40` setLinearVelocity (thiscall(motion, const hkVector4*), `ret 4`)."
+    },
+    {
+      "va": 5733760,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 47,
+      "context": "// (0x577d80) calls FUN_004f8010 while [state+0xbd] == 0 and sets the flag on success. The engine later takes the object"
+    },
+    {
+      "va": 20061044,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 593,
+      "context": "/// (sin, 0, cos)). Taken from the camera position relative to Sean ([0x1321b74] active WSGameCamera, position at"
+    },
+    {
+      "va": 11196512,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 930,
+      "context": "/// The body's current linear velocity (motion +0xd0, where setLinearVelocity 0xaad860 stores it), zero if unreadable."
+    },
+    {
+      "va": 11196560,
+      "source_file": "src/bodydrag.rs",
+      "source_line": 935,
+      "context": "/// The body's current angular velocity (motion +0xe0, where setAngularVelocity 0xaad890 stores it), zero if unreadable."
+    },
+    {
+      "va": 20061848,
+      "source_file": "src/holdup.rs",
+      "source_line": 5,
+      "context": "//!   +0x9f4; member handle at entry +0, generation-checked against the ID tables 0x1321e98 / 0x1321e9c; FUN_00899060)."
+    },
+    {
+      "va": 20061852,
+      "source_file": "src/holdup.rs",
+      "source_line": 5,
+      "context": "//!   +0x9f4; member handle at entry +0, generation-checked against the ID tables 0x1321e98 / 0x1321e9c; FUN_00899060)."
+    },
+    {
+      "va": 4200912,
+      "source_file": "src/holdup.rs",
+      "source_line": 6,
+      "context": "//!   Handles cross into Lua as light userdata (lua_pushlightuserdata 0x4019d0; docs/sab-engine-lua-seam/03)."
+    },
+    {
+      "va": 4817984,
+      "source_file": "src/holdup.rs",
+      "source_line": 7,
+      "context": "//! - `Holdup.State(h)` -> the NPC's own suspicion state, or nil: handle -> object (0x498440, cdecl(id) under the object"
+    },
+    {
+      "va": 4194304,
+      "source_file": "src/lib.rs",
+      "source_line": 3,
+      "context": "//! The game is a 32-bit process loaded at a fixed base `0x400000` (no ASLR \u2014 verified live), so every"
+    },
+    {
+      "va": 4194304,
+      "source_file": "src/lib.rs",
+      "source_line": 29,
+      "context": "/// Engine virtual addresses. Imagebase `0x400000`, no ASLR (confirmed: the module list reports base"
+    },
+    {
+      "va": 4194304,
+      "source_file": "src/lib.rs",
+      "source_line": 30,
+      "context": "/// `0x400000` under the debugger, and the decomp's absolute call targets resolve 1:1). If a future"
+    },
+    {
+      "va": 4202384,
+      "source_file": "src/lib.rs",
+      "source_line": 48,
+      "context": "/// `push ebp; jmp short` + int3 padding; reached directly and via the thunk `0x401f90`."
+    },
+    {
+      "va": 4211120,
+      "source_file": "src/lib.rs",
+      "source_line": 50,
+      "context": "/// cdecl `luaL_loadstring(L, const char*)`; thunk `0x4041b0` jumps here."
+    },
+    {
+      "va": 7301504,
+      "source_file": "src/lib.rs",
+      "source_line": 52,
+      "context": "/// cdecl `lua_settop(L, idx)`: the target of the engine wrappers `0x6f6980` / `0x6f7290`."
+    },
+    {
+      "va": 7303824,
+      "source_file": "src/lib.rs",
+      "source_line": 52,
+      "context": "/// cdecl `lua_settop(L, idx)`: the target of the engine wrappers `0x6f6980` / `0x6f7290`."
+    },
+    {
+      "va": 4200400,
+      "source_file": "src/lib.rs",
+      "source_line": 60,
+      "context": "/// cdecl `void lua_pushnumber(lua_State*, float)` \u2014 the raw Lua function at `0x4017d0`; `Dev.ObjectState` uses it"
+    },
+    {
+      "va": 4200400,
+      "source_file": "src/lib.rs",
+      "source_line": 63,
+      "context": "/// exe+0x17db with a bogus L; docs/level_editor/gate_aplus_result.md). `holdup.rs` already pushes numbers through 0x4017d0 in game."
+    },
+    {
+      "va": 6785079,
+      "source_file": "src/lib.rs",
+      "source_line": 73,
+      "context": "/// Called once per camera update from WSGameCamera vtable slot 1 (`0x678837`). None of Fusion"
+    },
+    {
+      "va": 6843046,
+      "source_file": "src/lib.rs",
+      "source_line": 74,
+      "context": "/// Fix's 24 pattern sites lies within 0x100 bytes of it (nearest `0x686aa6`)."
+    },
+    {
+      "va": 4432512,
+      "source_file": "src/lib.rs",
+      "source_line": 77,
+      "context": "/// Active `WSGameCamera`: the frame function `0x43a280` uses `[0x1321b74]` when"
+    },
+    {
+      "va": 20061044,
+      "source_file": "src/lib.rs",
+      "source_line": 77,
+      "context": "/// Active `WSGameCamera`: the frame function `0x43a280` uses `[0x1321b74]` when"
+    },
+    {
+      "va": 20061048,
+      "source_file": "src/lib.rs",
+      "source_line": 78,
+      "context": "/// `[0x1321b78] >= 1` and passes `[cam+0xb0] + [0x121008c]` to `OdinCamera::SetFOV`."
+    },
+    {
+      "va": 18940044,
+      "source_file": "src/lib.rs",
+      "source_line": 78,
+      "context": "/// `[0x1321b78] >= 1` and passes `[cam+0xb0] + [0x121008c]` to `OdinCamera::SetFOV`."
+    },
+    {
+      "va": 6760329,
+      "source_file": "src/lib.rs",
+      "source_line": 82,
+      "context": "/// the transition stack runs, `0x672789`); camera matrix `+0x70` (row 3 `+0xa0` = position,"
+    },
+    {
+      "va": 4676542,
+      "source_file": "src/lib.rs",
+      "source_line": 83,
+      "context": "/// compared with the player position by `0x475bbe` through its copy at `+0x30`); RotSpeed /"
+    },
+    {
+      "va": 5980288,
+      "source_file": "src/lib.rs",
+      "source_line": 85,
+      "context": "/// `0x5b4080`); live transitions in the 4-slot ring (`+0xad4`, `0x672789`)."
+    },
+    {
+      "va": 6760329,
+      "source_file": "src/lib.rs",
+      "source_line": 85,
+      "context": "/// `0x5b4080`); live transitions in the 4-slot ring (`+0xad4`, `0x672789`)."
+    },
+    {
+      "va": 20061044,
+      "source_file": "src/lib.rs",
+      "source_line": 561,
+      "context": "// (`this == [0x1321b74]`, `[0x1321b78] >= 1`) appends one row after the original Tick returns: time,"
+    },
+    {
+      "va": 20061048,
+      "source_file": "src/lib.rs",
+      "source_line": 561,
+      "context": "// (`this == [0x1321b74]`, `[0x1321b78] >= 1`) appends one row after the original Tick returns: time,"
+    }
+  ],
+  "unresolved": {
+    "hooks_without_va": [],
+    "addresses_without_expected_bytes": [
+      "0x004017b0",
+      "0x004017d0",
+      "0x004019d0",
+      "0x00498440",
+      "0x004cc330",
+      "0x00518490",
+      "0x0067c0a0",
+      "0x00fab54c",
+      "0x0123fd30",
+      "0x01240328",
+      "0x01321b74",
+      "0x01321b78",
+      "0x01321e98",
+      "0x01321e9c",
+      "0x0143e6f4",
+      "0x014a9b14"
+    ]
+  }
+}

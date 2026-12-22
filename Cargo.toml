@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sabse-catalogue",
+    "crates/sabse-modmodel",
+    "crates/sabse-core",
+    "crates/sabse-fakehost",
+]
+
+[workspace.package]
+version = "0.1.0-m0"
+edition = "2021"
+license = "MIT"
+repository = ""  # set when a public repository exists
+rust-version = "1.95"
+
+[workspace.dependencies]
+sabse-catalogue = { path = "crates/sabse-catalogue" }
+sabse-modmodel = { path = "crates/sabse-modmodel" }
+
+[profile.release]
+opt-level = 2
+panic = "abort"       # a Rust unwind across the FFI/engine boundary is UB
+lto = "thin"
+codegen-units = 1
+
+[profile.dev]
+panic = "unwind"
+
+[profile.dev.package.minhook-sys]
+debug = false
+

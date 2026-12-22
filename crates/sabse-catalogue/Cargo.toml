@@ -1,0 +1,11 @@
+[package]
+name = "sabse-catalogue"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Machine-checked engine-facts catalogue for The Saboteur (SABSE). Zero-dependency generated data crate."
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]

@@ -1,0 +1,6 @@
+LIBRARY ExamplePlugin
+EXPORTS
+    SABSEPlugin_Info DATA
+    SABSEPlugin_Load
+    SABSEPlugin_Event
+    SABSEPlugin_Tick
